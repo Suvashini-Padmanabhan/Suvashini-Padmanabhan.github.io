@@ -1,0 +1,90 @@
+---
+interface Role {
+  company: string;
+  title: string;
+  period: string;
+  location?: string;
+  highlights: string[];
+}
+
+const experience: Role[] = [
+  {
+    company: "IQVIA",
+    title: "Associate Consultant",
+    period: "Jun '26 – Nov '26",
+    highlights: [
+      "Queried and analyzed healthcare data with SQL, delivering client-ready insights as Excel reports.",
+      "Engineered AI agents with Microsoft Copilot Studio, Power Automate and Power Apps to handle recurring tasks and streamline workflows, saving users 10–15 hours every week.",
+      "Automated the recurring update of pharma product ads in the team's master PowerPoint: ads arriving by email now populate the right company slides on their own, built with Power Automate and a Copilot Studio agent, saving 4–5 hours weekly.",
+      "Integrated Microsoft Outlook Calendar with Power Automate to check stakeholder availability automatically, removing manual scheduling and saving ~2 hours weekly.",
+      "Configured a Power Automate workflow that files incoming email attachments into the correct SharePoint folders, saving ~3 hours weekly of manual file handling.",
+      "Designed a Copilot Studio agent that classifies healthcare and pharma content by product and company, enabling faster, structured tracking and saving 3–4 hours weekly.",
+    ],
+  },
+  {
+    company: "MySellerCentral",
+    title: "AI Research Associate",
+    period: "Oct '25 – Apr '26",
+    highlights: [
+      "Spearheaded the design and development of a production-grade agentic AI system for ecommerce analytics, letting users query business data in natural language.",
+      "Architected and managed a multi-agent framework for efficient query routing, schema selection and response generation.",
+      "Built a modular 5-agent system with stateless processing for horizontal scalability, supporting 100+ concurrent users across 6 marketplaces and cutting response time to under 5–6 seconds.",
+      "Implemented a SQL generation agent governed by strict rules, lowering query errors and ensuring reliable retrieval across 55 tables with complex schemas.",
+      "Delivered a natural language module that turns query outputs into user-friendly insights for 30+ non-technical users, replacing ~1 hour of manual analysis.",
+      "Added a visualization agent that auto-generates 10+ chart types, replacing ~30 minutes of manual charting per report and improving interpretability.",
+      "Enforced client-level data isolation for 100+ clients in a secure multi-tenant architecture, preventing cross-user data leakage.",
+      "Created the frontend interface for the analytics platform and connected it to the SQL, response and visualization agents through FastAPI backend APIs.",
+    ],
+  },
+  {
+    company: "NASSCOM",
+    title: "AI Program Associate",
+    period: "Oct '24 – Oct '25",
+    highlights: [
+      "Hosted and led multiple AI events and workshops for 100+ participants, planning each end-to-end from content curation to hosting and post-event reporting.",
+      "Partnered with cross-functional teams for smooth execution and audience engagement.",
+      "Ran registration desk operations and tracked attendee flow for smooth onboarding and accurate participant records.",
+      "Coordinated logistics and resource allocation to keep event execution seamless with minimal operational disruption.",
+      "Analyzed negative participant feedback to identify root causes and improve future events.",
+      "Produced vector embeddings for document chunks and stored them in ChromaDB for efficient similarity search.",
+      "Developed a context-aware response generation pipeline that grounds outputs in retrieved data to curb hallucinations.",
+    ],
+  },
+];
+---
+
+<section
+  id="experience"
+  class="py-12 border-t border-[#ffffff10] text-[var(--white)]"
+>
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">My career</h2>
+    <h3 class="text-4xl md:text-5xl font-medium mb-8">Work Experience</h3>
+
+    <div class="flex flex-col gap-8">
+      {
+        experience.map((role) => (
+          <div class="rounded-2xl border border-[var(--white-icon-tr)] bg-[#1414149c] p-6 md:p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-5">
+              <div>
+                <h4 class="text-2xl font-semibold">{role.company}</h4>
+                <span class="text-[var(--sec)]">{role.title}</span>
+              </div>
+              <span class="self-start py-1 px-4 text-sm text-[var(--white-icon)] border border-[var(--white-icon-tr)] rounded-full">
+                {role.period}
+              </span>
+            </div>
+            <ul class="space-y-3 text-[var(--white-icon)] text-sm md:text-base">
+              {role.highlights.map((point) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-2 size-1.5 shrink-0 rounded-full bg-[var(--sec)]" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
